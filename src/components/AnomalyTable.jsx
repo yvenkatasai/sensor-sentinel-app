@@ -1,62 +1,60 @@
-export default function AnomalyTable({ data }) {
-  const anomalies = data
-    .filter(d => d.isAnomaly)
-    .sort((a, b) => b.parsedTime - a.parsedTime)
-    .slice(0, 50);
+import React from 'react';
 
-  if (anomalies.length === 0) {
+export default function AnomalyTable({ data }) {
+  if (!data || data.length === 0) {
     return (
-      <div
-        style={{
-          padding: 24,
-          marginTop: 24,
-          border: "1px dashed #d1d5db",
-          borderRadius: 8,
-          textAlign: "center",
-          color: "#065f46",
-        }}
-      >
-        <strong>✅ No anomalies detected</strong>
-        <p style={{ fontSize: 14, marginTop: 4 }}>
-          All sensor readings are within normal parameters
-        </p>
+      <div className="p-12 text-center text-gray-500">
+        <p className="text-lg font-medium">No anomalies detected - All systems nominal</p>
       </div>
     );
   }
 
-  return (
-    <div style={{ marginTop: 24 }}>
-      <h2>Anomaly Alerts</h2>
+  const getSeverityStyle = (severity) => {
+    switch (severity.toLowerCase()) {
+      case 'critical': return 'text-red-400 bg-red-500/10 border-red-500/20';
+      case 'warning': return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
+      default: return 'text-blue-400 bg-blue-500/10 border-blue-500/20';
+    }
+  };
 
-      <table
-        style={{
-          width: "100%",
-          borderCollapse: "collapse",
-          marginTop: 12,
-        }}
-      >
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left border-collapse">
         <thead>
-          <tr style={{ background: "#fee2e2" }}>
-            <th style={th}>Time</th>
-            <th style={th}>Sensor</th>
-            <th style={th}>Value</th>
-            <th style={th}>Reason</th>
+          <tr className="border-b border-white/5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+            <th className="px-8 py-4">Timestamp</th>
+            <th className="px-8 py-4">Sensor ID</th>
+            <th className="px-8 py-4">Anomaly Type</th>
+            <th className="px-8 py-4">Severity</th>
+            <th className="px-8 py-4">Value</th>
+            <th className="px-8 py-4">Reason</th>
+            <th className="px-8 py-4">Status</th>
+            <th className="px-8 py-4 text-right">Actions</th>
           </tr>
         </thead>
-
-        <tbody>
-          {anomalies.map(a => (
-            <tr key={a.id} style={{ background: "#fff5f5" }}>
-              <td style={td}>
-                {a.parsedTime.toLocaleString()}
+        <tbody className="text-xs">
+          {data.map((item, idx) => (
+            <tr key={item.id} className="border-b border-white/5 hover:bg-white/5 transition-colors group">
+              <td className="px-8 py-4 text-gray-400 font-mono">{item.timestamp}</td>
+              <td className="px-8 py-4 font-bold text-amber-500">{item.sensorId}</td>
+              <td className="px-8 py-4 text-gray-200">{item.type}</td>
+              <td className="px-8 py-4">
+                <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${getSeverityStyle(item.severity)}`}>
+                  {item.severity}
+                </span>
               </td>
-              <td style={td}>
-                <span style={badge}>{a.sensorId}</span>
+              <td className="px-8 py-4 font-mono font-bold">{item.value}</td>
+              <td className="px-8 py-4 text-gray-400 max-w-xs truncate">{item.reason}</td>
+              <td className="px-8 py-4">
+                <div className="flex items-center gap-2">
+                  <div className={`w-1.5 h-1.5 rounded-full ${item.status === 'Resolved' ? 'bg-green-500' : 'bg-amber-500'}`} />
+                  <span className="text-gray-300">{item.status}</span>
+                </div>
               </td>
-              <td style={{ ...td, color: "#dc2626", fontWeight: "bold" }}>
-                {a.value}
+              <td className="px-8 py-4 text-right space-x-3">
+                <button className="text-[10px] font-bold text-amber-500 hover:text-amber-400 transition-colors">Details</button>
+                <button className="text-[10px] font-bold text-gray-500 hover:text-gray-400 transition-colors">Dismiss</button>
               </td>
-              <td style={td}>{a.reason}</td>
             </tr>
           ))}
         </tbody>
@@ -64,24 +62,3 @@ export default function AnomalyTable({ data }) {
     </div>
   );
 }
-
-/* ---------- Styles ---------- */
-
-const th = {
-  textAlign: "left",
-  padding: 12,
-  borderBottom: "2px solid #fecaca",
-};
-
-const td = {
-  padding: 12,
-  borderBottom: "1px solid #fee2e2",
-  fontSize: 14,
-};
-
-const badge = {
-  background: "#e0e7ff",
-  padding: "2px 8px",
-  borderRadius: 12,
-  fontSize: 12,
-};

@@ -8,7 +8,7 @@ import {
   CartesianGrid
 } from "recharts";
 
-function formatTime(v) {
+const formatTime = (v) => {
   try {
     const date = new Date(v);
     return date.toLocaleTimeString("en-US", {
@@ -20,15 +20,15 @@ function formatTime(v) {
   } catch (e) {
     return "";
   }
-}
+};
 
 export default function TimeSeriesChart({ data }) {
   if (!data || data.length === 0) {
     return (
-      <div className="flex items-center justify-center bg-amber-950/10 border border-amber-500/10 rounded-2xl" style={{ height: '360px' }}>
+      <div className="flex items-center justify-center bg-white/5 rounded-2xl h-[360px]">
         <div className="text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-amber-500/20 border-t-amber-500 rounded-full animate-spin mx-auto" />
-          <p className="text-amber-700 font-bold text-[10px] uppercase tracking-[0.3em]">Establishing Nexus Stream...</p>
+          <div className="w-8 h-8 border-2 border-amber-500/20 border-t-amber-500 rounded-full animate-spin mx-auto" />
+          <p className="text-gray-500 text-[10px] uppercase tracking-widest">Establishing Sensor Link...</p>
         </div>
       </div>
     );
@@ -40,70 +40,63 @@ export default function TimeSeriesChart({ data }) {
   }));
 
   return (
-    <div className="w-full relative" style={{ height: '400px' }}>
+    <div className="w-full relative h-[400px]">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={chartData} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
           <defs>
-            <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#fbbf24" stopOpacity={0.6} />
-              <stop offset="100%" stopColor="#f97316" stopOpacity={0.2} />
-            </linearGradient>
             <linearGradient id="fillGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fbbf24" stopOpacity={0.2}/>
-              <stop offset="100%" stopColor="#fbbf24" stopOpacity={0}/>
+              <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.1}/>
+              <stop offset="95%" stopColor="#F59E0B" stopOpacity={0}/>
             </linearGradient>
           </defs>
           
-          <CartesianGrid stroke="rgba(251,191,36,0.03)" strokeDasharray="5 5" vertical={false} />
+          <CartesianGrid stroke="rgba(255,255,255,0.03)" strokeDasharray="3 3" vertical={false} />
 
           <XAxis
             dataKey="x"
             type="number"
             domain={["auto", "auto"]}
             tickFormatter={formatTime}
-            stroke="#92400e"
-            fontSize={9}
-            fontWeight={900}
+            stroke="#4B5563"
+            fontSize={10}
             tickLine={false}
             axisLine={false}
             minTickGap={60}
           />
 
           <YAxis 
-            domain={["auto", "auto"]} 
-            stroke="#92400e"
-            fontSize={9}
-            fontWeight={900}
+            domain={[21, 30]} 
+            stroke="#4B5563"
+            fontSize={10}
             tickLine={false}
             axisLine={false}
+            tickCount={6}
           />
 
           <Tooltip
-            cursor={{ stroke: 'rgba(251,191,36,0.6)', strokeWidth: 2 }}
+            cursor={{ stroke: 'rgba(245, 158, 11, 0.2)', strokeWidth: 1 }}
             contentStyle={{ 
-              backgroundColor: 'rgba(10, 10, 15, 0.98)', 
-              borderRadius: '16px', 
-              border: '2px solid rgba(251,191,36,0.5)', 
-              boxShadow: '0 20px 40px rgba(0,0,0,0.9)',
-              backdropFilter: 'blur(16px)',
+              backgroundColor: 'rgba(17, 24, 39, 0.95)', 
+              borderRadius: '12px', 
+              border: '1px solid rgba(255, 255, 255, 0.05)', 
+              boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+              backdropFilter: 'blur(10px)',
               padding: '12px'
             }}
-            itemStyle={{ color: '#fbbf24', fontSize: '14px', fontWeight: 900, textTransform: 'uppercase', filter: 'saturate(1.5)' }}
-            labelStyle={{ color: '#f59e0b', fontSize: '10px', fontWeight: 900, marginBottom: '4px', letterSpacing: '0.15em' }}
-            labelFormatter={v => `SYNC_TIME: ${formatTime(v)}`}
+            itemStyle={{ color: '#F59E0B', fontSize: '12px', fontWeight: 'bold' }}
+            labelStyle={{ color: '#9CA3AF', fontSize: '10px', marginBottom: '4px' }}
           />
 
           <Area
             type="monotone"
             dataKey="value"
-            stroke="#fbbf24"
-            strokeWidth={4}
+            stroke="#F59E0B"
+            strokeWidth={2}
             fillOpacity={1}
             fill="url(#fillGradient)"
             isAnimationActive={true}
-            animationDuration={1200}
-            animationEasing="ease-out"
-            filter="drop-shadow(0 0 8px rgba(251,191,36,0.4))"
+            animationDuration={800}
+            animationEasing="ease-in-out"
           />
         </AreaChart>
       </ResponsiveContainer>

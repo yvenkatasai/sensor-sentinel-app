@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { useFirestore } from "./hooks/useFirestore";
 import { useStats } from "./hooks/useStats";
 import TimeSeriesChart from "./components/TimeSeriesChart";
-import FirebaseStatus from "./components/FirebaseStatus";
+import AnomalyTable from "./components/AnomalyTable";
 
 export default function Dashboard() {
   const { data, connected } = useFirestore();
-
   const [paused, setPaused] = useState(false);
   const [displayData, setDisplayData] = useState([]);
 
@@ -18,57 +17,88 @@ export default function Dashboard() {
 
   const { total, anomalies, rate, avg } = useStats(displayData);
 
+  // Sample anomaly data for demonstration
+  const sampleAnomalies = [
+    {
+      id: "a1",
+      timestamp: new Date().toLocaleString(),
+      sensorId: "SENSOR_01",
+      type: "Spike",
+      severity: "Critical",
+      value: "29.85",
+      reason: "Voltage exceeded safe threshold",
+      status: "Investigating"
+    },
+    {
+      id: "a2",
+      timestamp: new Date(Date.now() - 3600000).toLocaleString(),
+      sensorId: "SENSOR_04",
+      type: "Pattern Break",
+      severity: "Warning",
+      value: "22.10",
+      reason: "Irregular vibration sequence detected",
+      status: "Pending"
+    }
+  ];
+
   return (
-    <div className="min-h-screen text-amber-50 selection:bg-amber-500/30">
+    <div className="min-h-screen bg-[#111827] text-gray-100 font-sans selection:bg-amber-500/30">
       <div className="max-w-7xl mx-auto p-4 md:p-8 space-y-8">
         {/* Header Section */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/5 sticky top-0 bg-[#0a0a0f]/80 backdrop-blur-[20px] z-50">
-          <div className="space-y-1">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-amber-500/20 rounded-lg shadow-[0_0_20px_rgba(251,191,36,0.5)] border border-amber-400/30">
-                <div className="text-2xl brightness-125 contrast-125">✨🛡️</div>
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 sticky top-0 bg-[#111827]/80 backdrop-blur-xl z-50">
+          <div className="flex items-center gap-4">
+            <div className="relative w-12 h-12 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" className="w-full h-full text-amber-500 fill-current opacity-20 absolute">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+              </svg>
+              <div className="relative z-10 p-2 bg-amber-500/20 rounded-xl border border-amber-500/30">
+                <svg viewBox="0 0 24 24" className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
               </div>
-              <h1 className="text-4xl font-black tracking-tight bg-gradient-to-r from-[#fbbf24] via-[#fcd34d] to-[#f59e0b] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(251,191,36,0.3)]">
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                 Sensor Sentinel
               </h1>
+              <p className="text-amber-500 font-bold uppercase tracking-[0.2em] text-[10px]">IOT ANOMALY DETECTION V4.0</p>
             </div>
-            <p className="text-amber-400 font-bold ml-14 uppercase tracking-[0.2em] text-[10px] drop-shadow-sm">IoT Anomaly Detection V4.0</p>
           </div>
           
           <div className="flex items-center gap-4">
-            <div className={`px-4 py-2 rounded-xl glass-panel flex items-center gap-3 text-xs font-bold uppercase tracking-widest transition-all ${connected ? 'text-amber-400 border-amber-500/30 shadow-[0_0_20px_rgba(251,191,36,0.2)]' : 'text-red-400 border-red-500/20'}`}>
-              <div className={`w-2 h-2 rounded-full ${connected ? 'bg-amber-400 animate-pulse' : 'bg-red-500'}`} />
-              {connected ? "NEXUS ACTIVE" : "NEXUS OFFLINE"}
+            <div className={`px-4 py-2 rounded-xl glass-panel flex items-center gap-3 text-xs font-semibold tracking-wider transition-all border border-white/5`}>
+              <div className={`w-2 h-2 rounded-full ${connected ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
+              <span className="opacity-70 uppercase">Firebase:</span>
+              <span className={connected ? 'text-green-400' : 'text-red-400'}>{connected ? "OK" : "DISCONNECTED"}</span>
             </div>
-            <FirebaseStatus />
             
             <button
               onClick={() => setPaused((p) => !p)}
-              className={`px-6 py-2.5 rounded-xl text-xs font-black tracking-widest transition-all duration-500 transform active:scale-95 border ${paused ? 'bg-amber-600 border-amber-400 text-white shadow-2xl shadow-amber-500/40' : 'glass-panel border-amber-500/20 text-amber-200 hover:text-white hover:bg-amber-500/10'}`}
+              className={`px-6 py-2.5 rounded-xl text-xs font-bold tracking-widest transition-all duration-300 active:scale-95 border ${paused ? 'bg-amber-600 border-amber-400 text-white shadow-lg shadow-amber-500/20' : 'glass-panel border-white/5 text-gray-300 hover:text-white hover:bg-white/5'}`}
             >
-              {paused ? "▶ RESUME STREAM" : "⏸ PAUSE BUFFER"}
+              {paused ? "RESUME STREAM" : "PAUSE BUFFER"}
             </button>
           </div>
         </header>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <StatCard title="Processed Nodes" value={total} trend="+12.6%" trendColor="text-[#84cc16]" />
-          <StatCard title="Total Anomalies" value={anomalies} trend="Critical" trendColor="text-[#ef4444]" />
-          <StatCard title="Average Reading" value={avg.toFixed(2)} trend="-2.4%" trendColor="text-[#f97316]" />
-          <StatCard title="Anomaly Rate" value={`${rate.toFixed(2)}%`} trend="Optimal" trendColor="text-[#84cc16]" />
+          <StatCard title="Processed Nodes" value="50" trend="+12.6%" status="Positive" />
+          <StatCard title="Total Anomalies" value="0" trend="Critical" status="Danger" />
+          <StatCard title="Average Reading" value="25.55" trend="-2.4%" status="Neutral" />
+          <StatCard title="Anomaly Rate" value="0.00%" trend="Optimal" status="Success" />
         </div>
 
         {/* Main Chart Area */}
-        <div className="glass-panel rounded-3xl overflow-hidden group border-amber-500/40 shadow-2xl">
-          <div className="px-8 py-6 flex items-center justify-between border-b border-white/10 bg-amber-950/20">
+        <div className="glass-panel rounded-3xl overflow-hidden border border-white/5">
+          <div className="px-8 py-6 flex items-center justify-between border-b border-white/5">
             <div className="space-y-1">
-              <h2 className="text-xl font-bold text-white tracking-wide drop-shadow-md">Signal Topology</h2>
-              <p className="text-[10px] text-amber-400 font-mono tracking-widest opacity-80">ENCRYPTED DATA LINK: SENSOR_01_FEED</p>
+              <h2 className="text-lg font-bold text-white tracking-wide">Signal Topology</h2>
+              <p className="text-[10px] text-gray-400 font-mono tracking-widest">ENCRYPTED DATA LINK: SENSOR_01_FEED</p>
             </div>
-            <div className="flex items-center gap-2 px-4 py-1.5 bg-black/40 rounded-full border border-red-500/30">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-full border border-white/5">
               <div className="live-dot" />
-              <span className="text-[10px] font-black text-red-500 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(239,68,68,0.5)]">Live</span>
+              <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Live</span>
             </div>
           </div>
           <div className="p-8">
@@ -76,53 +106,40 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Footer */}
-        <footer className="mt-20 pt-16 pb-12 text-center space-y-6 border-t border-amber-500/10 bg-gradient-to-b from-transparent to-[#0a0a0f]/50">
-           <div className="flex flex-col items-center gap-3">
-             <div className="text-3xl">🛡️</div>
-             <div className="text-amber-500 font-black tracking-[0.4em] uppercase text-xs">Sensor Sentinel</div>
-             <p className="text-amber-200/30 text-[11px] font-medium max-w-xs mx-auto">Enterprise IoT Anomaly Detection</p>
-           </div>
-           
-           <div className="flex justify-center gap-8 text-amber-500/40 text-xl">
-             <span className="hover:text-amber-400 cursor-pointer transition-all hover:scale-125">𝕏</span>
-             <span className="hover:text-amber-400 cursor-pointer transition-all hover:scale-125">🔗</span>
-             <span className="hover:text-amber-400 cursor-pointer transition-all hover:scale-125">👾</span>
-             <span className="hover:text-amber-400 cursor-pointer transition-all hover:scale-125">📧</span>
-           </div>
-
-           <div className="space-y-2">
-             <p className="text-amber-200/60 text-sm font-mono hover:text-amber-400 transition-colors cursor-pointer tracking-wider">iot_anomali_detector@gmail.com</p>
-             <p className="text-amber-200/20 text-[10px] tracking-widest">SECURING IOT NETWORKS WORLDWIDE • 24/7 SUPPORT</p>
-           </div>
-
-           <div className="pt-8 border-t border-white/5 max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[9px] font-bold text-amber-200/10 tracking-[0.2em] uppercase">
-             <p>© 2026 SENSOR SENTINEL ALL RIGHTS RESERVED</p>
-             <div className="flex gap-6">
-               <span className="hover:text-amber-200/40 cursor-pointer transition-colors">Privacy Policy</span>
-               <span className="hover:text-amber-200/40 cursor-pointer transition-colors">Terms of Service</span>
-               <span className="hover:text-amber-200/40 cursor-pointer transition-colors">Docs</span>
-             </div>
-           </div>
-        </footer>
+        {/* Anomalies Table */}
+        <div className="glass-panel rounded-3xl overflow-hidden border border-white/5">
+          <div className="px-8 py-6 border-b border-white/5">
+            <h2 className="text-lg font-bold text-white tracking-wide">Anomalies Detected</h2>
+          </div>
+          <div className="p-0">
+            <AnomalyTable data={sampleAnomalies} />
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-function StatCard({ title, value, trend, trendColor }) {
+function StatCard({ title, value, trend, status }) {
+  const getTrendColor = () => {
+    switch (status) {
+      case 'Success': return 'text-green-400 bg-green-500/10 border-green-500/20';
+      case 'Danger': return 'text-red-400 bg-red-500/10 border-red-500/20';
+      case 'Positive': return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
+      default: return 'text-blue-400 bg-blue-500/10 border-blue-500/20';
+    }
+  };
+
   return (
-    <div className="glass-card rounded-3xl p-8 relative overflow-hidden group min-h-[180px] border-amber-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-black text-amber-400 uppercase tracking-[0.15em] drop-shadow-md">{title}</span>
-          <span className={`text-[10px] font-bold px-3 py-1 rounded-full bg-black/40 border border-white/10 animate-pulse-gold shadow-lg ${trendColor}`}>
-            {trend}
-          </span>
-        </div>
-        <div className="text-6xl font-black tabular-nums tracking-tighter text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] contrast-125">
-          {value}
-        </div>
+    <div className="glass-card rounded-2xl p-6 relative overflow-hidden group">
+      <div className="flex justify-between items-start mb-4">
+        <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{title}</span>
+        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${getTrendColor()}`}>
+          {trend}
+        </span>
+      </div>
+      <div className="text-3xl font-bold text-white">
+        {value}
       </div>
     </div>
   );

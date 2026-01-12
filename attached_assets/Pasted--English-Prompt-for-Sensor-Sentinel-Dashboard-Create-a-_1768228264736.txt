@@ -1,0 +1,68 @@
+# English Prompt for Sensor Sentinel Dashboard
+
+Create a modern IoT anomaly detection dashboard with the following specifications:
+
+## Design & Theme
+- Dark themed dashboard with glassmorphism effects (frosted glass appearance with transparency and blur)
+- Apple-style minimalist aesthetic with smooth animations
+- Professional cybersecurity/IoT monitoring interface
+- Responsive layout that works on all screen sizes
+
+## Header Section
+- Title: "Sensor Sentinel" with tagline "IOT ANOMALY DETECTION V4.0"
+- Create a simple, unique custom logo (combine a shield icon with a sensor wave symbol)
+- Status indicators on the right: "Firebase: OK" and "PAUSE BUFFER" button
+- Remove the "NEXUS ACTIVE" indicator completely
+
+## Metrics Cards (4 cards in a row)
+1. **Processed Nodes**: Display count "50" with "+12.6%" change indicator
+2. **Total Anomalies**: Display count "0" with "Critical" status badge
+3. **Average Reading**: Display value "25.55" with "-2.4%" change indicator  
+4. **Anomaly Rate**: Display percentage "0.00%" with "Optimal" status badge
+
+Each card should have glassmorphism effect with subtle borders and hover animations.
+
+## Signal Topology Graph
+- Title: "Signal Topology" with subtitle "ENCRYPTED DATA LINK: SENSOR_01_FEED"
+- Live indicator (red dot with "LIVE" text)
+- Real-time animated line chart showing sensor readings (yellow/orange line)
+- Y-axis range from 21 to 30
+- Smooth wave pattern with realistic IoT sensor data visualization
+- Dark background with gradient
+
+## Anomalies Detected Table (NEW - below the graph)
+Create a detailed table with the following columns:
+- **Timestamp**: Date and time of anomaly detection
+- **Sensor ID**: Name/identifier of the sensor
+- **Anomaly Type**: Classification (e.g., Spike, Drop, Pattern Break, Timeout)
+- **Severity**: Visual indicator (Critical/Warning/Info with color coding)
+- **Value**: The actual reading that triggered the anomaly
+- **Reason**: Brief explanation of why it was flagged
+- **Status**: Current state (Investigating/Resolved/Pending)
+- **Actions**: Quick action buttons (View Details, Dismiss, Export)
+
+Table should have:
+- Glassmorphism styling matching the rest of the dashboard
+- Hover effects on rows
+- Sortable columns
+- Color-coded severity badges
+- Empty state message: "No anomalies detected - All systems nominal"
+- Pagination if many entries
+
+## Technical Requirements
+- Use React with hooks for state management
+- Implement live data updates using setInterval
+- Chart library: Recharts for the signal topology
+- Tailwind CSS for styling with custom glassmorphism classes
+- Smooth animations and transitions throughout
+- Make the chart data animate in real-time
+- Include sample anomaly data in the table to demonstrate the UI
+
+## Color Palette
+- Primary: Orange/Yellow (#F59E0B, #FCD34D)
+- Background: Dark grays (#111827, #1F2937)
+- Glass effects: White with low opacity (rgba(255,255,255,0.05))
+- Accent: Red for critical alerts
+- Success: Green for OK status
+
+Make it look production-ready, professional, and suitable for a real IoT monitoring platform.
