@@ -25,7 +25,7 @@ const formatTime = (v) => {
 export default function TimeSeriesChart({ data }) {
   if (!data || data.length === 0) {
     return (
-      <div className="flex items-center justify-center bg-white/5 rounded-2xl h-[360px]">
+      <div className="flex items-center justify-center bg-white/2 backdrop-blur-md rounded-2xl h-[360px] border border-white/5">
         <div className="text-center space-y-3">
           <div className="w-8 h-8 border-2 border-amber-500/20 border-t-amber-500 rounded-full animate-spin mx-auto" />
           <p className="text-gray-500 text-[10px] uppercase tracking-widest">Establishing Sensor Link...</p>

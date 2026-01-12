@@ -18,7 +18,7 @@ export default function AnomalyTable({ data }) {
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto glass-table">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-white/5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">

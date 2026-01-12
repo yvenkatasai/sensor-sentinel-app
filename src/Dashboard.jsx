@@ -45,7 +45,7 @@ export default function Dashboard() {
     <div className="min-h-screen bg-[#111827] text-gray-100 font-sans selection:bg-amber-500/30">
       <div className="max-w-7xl mx-auto p-4 md:p-8 space-y-8">
         {/* Header Section */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 sticky top-0 bg-[#111827]/80 backdrop-blur-xl z-50">
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 sticky top-0 bg-[#111827]/40 backdrop-blur-2xl z-50">
           <div className="flex items-center gap-4">
             <div className="relative w-12 h-12 flex items-center justify-center">
               <svg viewBox="0 0 24 24" className="w-full h-full text-amber-500 fill-current opacity-20 absolute">
