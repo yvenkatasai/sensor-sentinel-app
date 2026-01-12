@@ -1,0 +1,127 @@
+# English Prompt for Ultra-Stylish Sensor Sentinel Dashboard
+
+Create a premium, luxury-grade IoT anomaly detection dashboard with an elite color scheme and sophisticated design:
+
+## Premium Color Palette
+- **Primary Accent**: Electric Cyan/Teal (#06B6D4, #22D3EE) - for highlights and interactive elements
+- **Secondary Accent**: Vibrant Purple/Magenta (#A855F7, #C084FC) - for gradients and special emphasis
+- **Tertiary Accent**: Emerald Green (#10B981, #34D399) - for success states
+- **Background Base**: Deep Navy/Midnight Blue (#0F172A, #1E293B) - rich, sophisticated darkness
+- **Glass Elements**: Use cyan/purple gradient overlays with blur
+- **Text**: Pure white (#FFFFFF) for primary, soft cyan (#E0F2FE) for secondary
+- **Charts**: Neon cyan to purple gradient lines
+- **Borders**: Glowing cyan edges with subtle animation
+
+## Visual Design Style
+- **Glassmorphism**: Ultra-premium frosted glass with colorful gradient borders
+- **Neon Glow Effects**: Subtle cyan/purple glows on hover and active states
+- **Gradient Overlays**: Use mesh gradients combining cyan, purple, and pink
+- **Luxury Shadows**: Deep, layered shadows with colored tints
+- **Animated Borders**: Pulsing gradient borders on key elements
+- **Smooth Transitions**: Buttery-smooth 300ms transitions on all interactions
+
+## Header Section
+- **Logo Design**: Create a futuristic logo combining:
+  - Geometric shield outline in gradient (cyan to purple)
+  - Pulse wave symbol integrated into shield center
+  - Minimalist, sharp edges with subtle glow effect
+- **Title**: "Sensor Sentinel" in bold, modern sans-serif
+- **Subtitle**: "IOT ANOMALY DETECTION V4.0" in cyan color
+- **Right Side Status**: 
+  - "Firebase: OK" with green indicator
+  - "PAUSE BUFFER" button with gradient background
+- **Remove**: All "NEXUS ACTIVE" references
+
+## Metric Cards (4 Premium Cards)
+Design each card with:
+- Frosted glass background with gradient border (cyan to purple)
+- Subtle inner glow effect
+- Hover effect: Lift up with enhanced glow
+- Icon at top left with gradient fill
+- Large metric number in white
+- Small percentage change with up/down arrow (green/red)
+- Status badge with gradient background
+
+**Card 1**: Processed Nodes - 50 (+12.6%)
+**Card 2**: Total Anomalies - 0 (Critical badge)
+**Card 3**: Average Reading - 25.55 (-2.4%)
+**Card 4**: Anomaly Rate - 0.00% (Optimal badge)
+
+## Signal Topology Chart Section
+- **Container**: Large glassmorphic panel with cyan gradient border
+- **Header**: 
+  - "Signal Topology" title
+  - "ENCRYPTED DATA LINK: SENSOR_01_FEED" subtitle in cyan
+  - Pulsing red "LIVE" indicator with glow
+- **Chart Styling**:
+  - Animated gradient line (cyan → purple → pink)
+  - Dark navy background with subtle grid
+  - Glowing data points on the line
+  - Smooth curve animations
+  - Y-axis: 21-30 range
+  - Gradient fill under the curve (semi-transparent)
+
+## Anomalies Table (Premium Design)
+Create an elite data table with:
+
+**Table Structure**:
+- Frosted glass container with gradient top border
+- Alternating row backgrounds (subtle transparency variation)
+- Hover: Row highlights with cyan glow
+- Smooth row animations on load
+
+**Columns**:
+1. **Timestamp**: Clock icon + formatted date/time
+2. **Sensor ID**: Chip icon + sensor name with monospace font
+3. **Anomaly Type**: Category badge with icon
+4. **Severity**: Color-coded pill badge:
+   - Critical: Red gradient with glow
+   - Warning: Orange gradient
+   - Info: Blue gradient
+5. **Value**: Highlighted number with unit
+6. **Reason**: Brief description text
+7. **Status**: Status badge (Investigating/Resolved/Pending)
+8. **Actions**: Icon buttons with hover effects (eye, check, download)
+
+**Sample Data** (5-7 rows showing various scenarios):
+- Temperature spikes
+- Connection timeouts
+- Pattern anomalies
+- Sensor malfunctions
+- Data stream interruptions
+
+**Empty State**: "✨ All Systems Nominal - No Anomalies Detected" with gradient text
+
+## Premium Features
+- **Micro-interactions**: Button scales, icon rotations, ripple effects
+- **Loading States**: Elegant skeleton loaders with gradient shimmer
+- **Smooth Scrolling**: Buttery smooth scroll behavior
+- **Backdrop Blur**: Heavy blur on glass elements (20px+)
+- **Gradient Mesh Backgrounds**: Subtle animated gradient in page background
+- **Status Indicators**: Pulsing dots with glow rings
+- **Tooltips**: Glass tooltips with gradient borders on hover
+
+## Technical Implementation
+- React with TypeScript-style clarity
+- Tailwind CSS with custom gradient utilities
+- Recharts for sophisticated data visualization
+- Framer Motion for premium animations (if available, else CSS transitions)
+- Custom CSS for neon glow effects and gradient animations
+- Responsive: Mobile-first approach with breakpoints
+- Performance: Optimized animations, no jank
+
+## Typography
+- **Headers**: Inter or SF Pro Display - Bold, large
+- **Body**: Inter or SF Pro Text - Regular, clean
+- **Monospace**: JetBrains Mono for sensor IDs and values
+- **Sizes**: Large headings (3xl-4xl), comfortable reading (base-lg)
+
+## Overall Vibe
+Think: Apple meets Cyberpunk meets Luxury Dashboard
+- Expensive looking, not gamey
+- Professional yet futuristic
+- Clean but with personality
+- Enterprise-grade with consumer appeal
+- Like a $50K/year SaaS product interface
+
+Make every pixel perfect, every animation purposeful, every gradient smooth. This should look like it costs $10,000/month to use.
