@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useFirestore } from "./hooks/useFirestore";
 import { useStats } from "./hooks/useStats";
 import TimeSeriesChart from "./components/TimeSeriesChart";
+import FirebaseStatus from "./components/FirebaseStatus";
 
 export default function Dashboard() {
   const { data, connected } = useFirestore();
@@ -39,6 +40,7 @@ export default function Dashboard() {
               <div className={`w-2 h-2 rounded-full ${connected ? 'bg-amber-400 animate-pulse' : 'bg-red-500'}`} />
               {connected ? "NEXUS ACTIVE" : "NEXUS OFFLINE"}
             </div>
+            <FirebaseStatus />
             
             <button
               onClick={() => setPaused((p) => !p)}

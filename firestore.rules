@@ -1,0 +1,34 @@
+// Firestore rules - place this file in your repo for reference.
+// Quick test: allow public reads on `sensor_data` (ONLY FOR TESTING)
+// ----- TESTING -----
+// service cloud.firestore {
+//   match /databases/{database}/documents {
+//     match /sensor_data/{doc} {
+//       allow read: if true;
+//     }
+//   }
+// }
+
+// ----- PRODUCTION (recommended) -----
+// Require authenticated users (or App Check) to read sensor data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sensor_data/{doc} {
+      // Only allow reads from authenticated users
+      allow read: if request.auth != null;
+      // Writes should be restricted to server SDKs / admin only
+      allow create, update, delete: if false;
+    }
+
+    // Optionally expose a small public summary document
+    match /public_stats/{doc} {
+      allow read: if true; // keep small, non-sensitive data here
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}
+
+// NOTES:
+// - For client-only public pages, use the TESTING rules temporarily and
+//   replace with stricter rules before production.
+// - Consider using Firebase App Check to ensure only your frontend can read.

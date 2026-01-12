@@ -11,8 +11,15 @@ import { db } from "../firebase/firebase";
 export function useFirestore() {
   const [data, setData] = useState([]);
   const [connected, setConnected] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!db) {
+      setConnected(false);
+      setLoading(false);
+      return;
+    }
+
     // 🔥 KEY FIX: DESCENDING ORDER
     const q = query(
       collection(db, "sensor_data"),
@@ -36,12 +43,16 @@ export function useFirestore() {
 
         setData(rows);
         setConnected(true);
+        setLoading(false);
       },
-      () => setConnected(false)
+      () => {
+        setConnected(false);
+        setLoading(false);
+      }
     );
 
     return () => unsubscribe();
   }, []);
 
-  return { data, connected };
+  return { data, connected, loading };
 }

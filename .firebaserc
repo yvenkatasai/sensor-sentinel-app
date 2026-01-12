@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "your-firebase-project-id",
+    "production": "iot-project-34f42"
+  },
+  "targets": {},
+  "etags": {}
+}
