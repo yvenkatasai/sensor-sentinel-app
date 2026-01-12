@@ -15,59 +15,28 @@ export default function Dashboard() {
     }
   }, [data, paused]);
 
-  // Sample anomaly data for elite demonstration
-  const sampleAnomalies = [
-    {
-      id: "a1",
-      timestamp: "12 JAN 2026, 14:25:01",
-      sensorId: "SNSR-001",
-      type: "Temp Spike",
-      severity: "Critical",
-      value: "98.5°C",
-      reason: "Thermal runaway detected",
+  const { total = 0, anomalies = 0, rate = 0, avg = 0 } = useStats(displayData);
+
+  // Filter real anomalies from the data stream
+  const realAnomalies = displayData
+    .filter(d => d.isAnomaly)
+    .map(d => ({
+      id: d.id || Math.random().toString(36).substr(2, 9),
+      timestamp: new Date(d.time).toLocaleString('en-GB', { 
+        day: '2-digit', 
+        month: 'short', 
+        year: 'numeric', 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit' 
+      }).toUpperCase(),
+      sensorId: d.sensorId || "SNSR-GEN",
+      type: d.reason?.split(' ')[0] || "Anomaly",
+      severity: d.value > 28 ? "Critical" : "Warning",
+      value: `${d.value.toFixed(2)}`,
+      reason: d.reason || "Parameter deviation detected",
       status: "Investigating"
-    },
-    {
-      id: "a2",
-      timestamp: "12 JAN 2026, 14:10:45",
-      sensorId: "SNSR-004",
-      type: "Timeout",
-      severity: "Warning",
-      value: "0.00ms",
-      reason: "Network packet loss > 40%",
-      status: "Pending"
-    },
-    {
-      id: "a3",
-      timestamp: "12 JAN 2026, 13:55:12",
-      sensorId: "SNSR-002",
-      type: "Pattern Break",
-      severity: "Info",
-      value: "45.2Hz",
-      reason: "Subtle frequency drift",
-      status: "Resolved"
-    },
-    {
-      id: "a4",
-      timestamp: "12 JAN 2026, 13:40:00",
-      sensorId: "SNSR-007",
-      type: "Malfunction",
-      severity: "Critical",
-      value: "ERR_VAL",
-      reason: "Hardware calibration failure",
-      status: "Investigating"
-    },
-    {
-      id: "a5",
-      timestamp: "12 JAN 2026, 13:22:18",
-      sensorId: "SNSR-009",
-      type: "Data Interruption",
-      severity: "Warning",
-      value: "N/A",
-      reason: "Upstream gateway offline",
-      status: "Pending"
-    }
-  ];
+    }));
 
   return (
     <div className="min-h-screen bg-[#0F172A] text-white font-sans antialiased">
@@ -115,10 +84,10 @@ export default function Dashboard() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <StatCard title="Processed Nodes" value="50" trend="+12.6%" trendType="up" badge="Positive" />
-          <StatCard title="Total Anomalies" value="0" trend="Critical" trendType="none" badge="Danger" />
-          <StatCard title="Average Reading" value="25.55" trend="-2.4%" trendType="down" badge="Neutral" />
-          <StatCard title="Anomaly Rate" value="0.00%" trend="Optimal" trendType="none" badge="Success" />
+          <StatCard title="Processed Nodes" value={total} trend="+12.6%" trendType="up" badge="Positive" />
+          <StatCard title="Total Anomalies" value={anomalies} trend="Critical" trendType="none" badge="Danger" />
+          <StatCard title="Average Reading" value={avg.toFixed(2)} trend="-2.4%" trendType="down" badge="Neutral" />
+          <StatCard title="Anomaly Rate" value={`${rate.toFixed(2)}%`} trend="Optimal" trendType="none" badge="Success" />
         </div>
 
         {/* Main Chart Area */}
@@ -147,7 +116,7 @@ export default function Dashboard() {
             <div className="text-[10px] font-bold text-cyan-400/60 uppercase tracking-widest">Enterprise Monitoring System</div>
           </div>
           <div className="p-0">
-            <AnomalyTable data={sampleAnomalies} />
+            <AnomalyTable data={realAnomalies} />
           </div>
         </div>
       </div>
