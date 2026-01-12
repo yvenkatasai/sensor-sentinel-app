@@ -1,3 +1,9 @@
+# Firebase secrets
+scripts/serviceAccountKey.json
+
+# Replit junk (DO NOT COMMIT)
+.local/
+scripts/serviceAccountKey.json
 node_modules
 .env
 .DS_Store
