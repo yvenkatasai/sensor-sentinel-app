@@ -82,6 +82,7 @@ export default function TimeSeriesChart({ data }) {
 
           <Tooltip
             cursor={{ stroke: 'rgba(6, 182, 212, 0.2)', strokeWidth: 2 }}
+            labelFormatter={(label) => formatTime(label)}
             contentStyle={{ 
               backgroundColor: 'rgba(15, 23, 42, 0.95)', 
               borderRadius: '24px', 
