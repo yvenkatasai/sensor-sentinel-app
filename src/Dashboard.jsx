@@ -158,39 +158,39 @@ export default function Dashboard() {
 function StatCard({ title, value, trend, trendType, badge }) {
   const getColors = () => {
     switch (badge) {
-      case 'Success': return 'from-emerald-500 to-teal-500 text-white';
-      case 'Danger': return 'from-red-500 to-orange-500 text-white';
-      case 'Positive': return 'from-cyan-500 to-blue-500 text-white';
-      default: return 'from-gray-600 to-gray-800 text-white';
+      case 'Success': return 'from-emerald-400 to-teal-400 text-white shadow-emerald-500/20';
+      case 'Danger': return 'from-red-400 to-pink-500 text-white shadow-red-500/20';
+      case 'Positive': return 'from-cyan-400 to-indigo-500 text-white shadow-cyan-500/20';
+      default: return 'from-gray-500 to-gray-700 text-white';
     }
   };
 
   return (
     <div className="premium-card rounded-3xl p-8 relative overflow-hidden group">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
       <div className="flex justify-between items-start mb-6">
-        <div className="p-3 rounded-2xl bg-white/5 border border-white/10 group-hover:border-cyan-500/30 transition-colors">
-           <svg viewBox="0 0 24 24" className="w-5 h-5 text-cyan-400 group-hover:text-purple-400 transition-colors" fill="none" stroke="currentColor" strokeWidth="2">
+        <div className="p-3 rounded-2xl bg-white/10 border border-white/20 group-hover:border-cyan-500/50 transition-colors shadow-lg shadow-black/20">
+           <svg viewBox="0 0 24 24" className="w-5 h-5 text-cyan-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 22.5 12 13.5H3.75z" />
            </svg>
         </div>
-        <span className={`text-[10px] font-black px-3 py-1 rounded-full bg-gradient-to-r uppercase tracking-widest shadow-lg ${getColors()}`}>
+        <span className={`text-[10px] font-black px-4 py-1.5 rounded-full bg-gradient-to-r uppercase tracking-widest shadow-xl ring-1 ring-white/10 ${getColors()}`}>
           {trend}
         </span>
       </div>
       
       <div className="space-y-1">
-        <div className="text-4xl font-bold text-white tracking-tighter">
+        <div className="text-4xl font-extrabold text-white tracking-tighter drop-shadow-sm">
           {value}
         </div>
         <div className="flex items-center gap-2">
           {trendType !== 'none' && (
-             <span className={`text-xs font-bold ${trendType === 'up' ? 'text-emerald-400' : 'text-red-400'}`}>
+             <span className={`text-xs font-bold ${trendType === 'up' ? 'text-emerald-300' : 'text-red-300'} drop-shadow-md`}>
                {trendType === 'up' ? '↑' : '↓'}
              </span>
           )}
-          <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">{title}</span>
+          <span className="text-xs font-bold text-cyan-100/60 uppercase tracking-widest">{title}</span>
         </div>
       </div>
     </div>
